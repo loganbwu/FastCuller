@@ -26,17 +26,17 @@ A fast photo culling application for CR3 files, implemented as a Flask web appli
 | Key | Action |
 |-----|--------|
 | `1`–`5` | Rate N stars, advance to next photo |
-| `` ` `` | Rate 0 stars, advance to next photo |
+| `0` / `` ` `` | Rate 0 stars, advance to next photo |
 | `Shift` + `1`–`5` | Rate N stars without advancing |
-| `Shift` + `` ` `` | Rate 0 stars without advancing |
+| `Shift` + `0` / `` ` `` | Rate 0 stars without advancing |
 | `Up` | Increase rating by 1 star (max 5), advance to next photo |
 | `Down` | Rate 0 stars without advancing |
 | `Right` | Go to next photo |
 | `Left` | Go to previous photo |
 | `Right` + `1`–`5` | Go to next photo with N stars |
 | `Left` + `1`–`5` | Go to previous photo with N stars |
-| `Right` + `` ` `` | Go to next photo with 0 stars |
-| `Left` + `` ` `` | Go to previous photo with 0 stars |
+| `Right` + `0` / `` ` `` | Go to next photo with 0 stars |
+| `Left` + `0` / `` ` `` | Go to previous photo with 0 stars |
 | `Home` | Jump to first unrated photo |
 | `End` | Jump to last unrated photo |
 | `Cmd/Ctrl` + `Z` | Undo last rating |
@@ -50,7 +50,7 @@ In the gallery grid view:
 
 | Key | Action |
 |-----|--------|
-| `` ` ``, `1`–`5` | Toggle showing unrated / N-star photos |
+| `0` / `` ` ``, `1`–`5` | Toggle showing unrated / N-star photos |
 | `A` | Show all photos (clear the star filter) |
 | `Space` | Open the highlighted photo |
 | `G` / `Esc` | Close the gallery |
@@ -259,6 +259,10 @@ rye run fastculler
 After downloading a newer version (or running `git pull`), run `rye sync` once in the
 FastCuller folder before `rye run fastculler`. This picks up new dependencies and command
 names — for example, `fastculler-write-dates` has been renamed to `fastculler-write-xmp`.
+
+If `rye sync` refuses with `error: virtualenv is not managed by rye`, run `rye sync -f`
+instead — this rebuilds `.venv` from scratch and is needed to pick up renamed or added
+CLI commands when the existing venv predates rye managing it directly.
 
 ## Usage
 

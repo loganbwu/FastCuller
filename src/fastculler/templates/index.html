@@ -26,14 +26,32 @@
     <div id="progress" title="Click to jump to a photo" onclick="openProgressEditor()"></div>
     <div id="rating-summary"></div>
   </div>
+  <div id="gallery-header-left">
+    <div id="gallery-title">Gallery</div>
+    <div id="gallery-filter">
+      <span class="gallery-filter-label">Show</span>
+      <button class="gallery-filter-btn" data-rating="0" onclick="toggleGalleryFilter(0)">Unrated</button>
+      <button class="gallery-filter-btn" data-rating="1" onclick="toggleGalleryFilter(1)">&#9733;1</button>
+      <button class="gallery-filter-btn" data-rating="2" onclick="toggleGalleryFilter(2)">&#9733;2</button>
+      <button class="gallery-filter-btn" data-rating="3" onclick="toggleGalleryFilter(3)">&#9733;3</button>
+      <button class="gallery-filter-btn" data-rating="4" onclick="toggleGalleryFilter(4)">&#9733;4</button>
+      <button class="gallery-filter-btn" data-rating="5" onclick="toggleGalleryFilter(5)">&#9733;5</button>
+      <button class="gallery-filter-btn" id="gallery-filter-all" onclick="clearGalleryFilter()">All</button>
+    </div>
+  </div>
   <div id="key-hints">
     <div class="key-hint"><span class="key-badge">1–5</span> rate &amp; next</div>
     <div class="key-hint"><span class="key-badge">← →</span> navigate</div>
     <div class="key-hint"><span class="key-badge">?</span> shortcuts</div>
   </div>
+  <div id="key-hints-gallery">
+    <div class="key-hint"><span class="key-badge">Space</span> open photo</div>
+    <div class="key-hint"><span class="key-badge">0–5</span> filter</div>
+    <div class="key-hint"><span class="key-badge">?</span> shortcuts</div>
+  </div>
   <div id="header-right">
     <button class="btn-secondary" id="btn-fullscreen" onclick="toggleFullscreen()">Fullscreen</button>
-    <button class="btn-secondary" id="btn-gallery" onclick="openGallery()" disabled>Gallery</button>
+    <button class="btn-secondary" id="btn-gallery" onclick="toggleGallery()" disabled>Gallery</button>
     <button class="btn-secondary" onclick="showPicker()">Change Folder</button>
     <button class="btn-secondary" id="btn-export-xmp" onclick="openExportXmpModal()" disabled>Export XMP</button>
     <button class="btn-primary" id="btn-copy" onclick="openCopyModal()" disabled>Copy Photos</button>
@@ -63,20 +81,6 @@
 
 <!-- ── Gallery grid view ── -->
 <div id="gallery-overlay" class="hidden">
-  <div id="gallery-toolbar">
-    <div id="gallery-title">Gallery</div>
-    <div id="gallery-filter">
-      <span class="gallery-filter-label">Show</span>
-      <button class="gallery-filter-btn" data-rating="0" onclick="toggleGalleryFilter(0)">Unrated</button>
-      <button class="gallery-filter-btn" data-rating="1" onclick="toggleGalleryFilter(1)">&#9733;1</button>
-      <button class="gallery-filter-btn" data-rating="2" onclick="toggleGalleryFilter(2)">&#9733;2</button>
-      <button class="gallery-filter-btn" data-rating="3" onclick="toggleGalleryFilter(3)">&#9733;3</button>
-      <button class="gallery-filter-btn" data-rating="4" onclick="toggleGalleryFilter(4)">&#9733;4</button>
-      <button class="gallery-filter-btn" data-rating="5" onclick="toggleGalleryFilter(5)">&#9733;5</button>
-      <button class="gallery-filter-btn" id="gallery-filter-all" onclick="clearGalleryFilter()">All</button>
-    </div>
-    <button class="btn-secondary" onclick="closeGallery()">Close</button>
-  </div>
   <div id="gallery-viewport">
     <div id="gallery-spacer">
       <div id="gallery-pool"></div>
@@ -141,23 +145,23 @@
     <table id="help-table">
       <tbody>
         <tr><td class="key-cell"><kbd>1</kbd> – <kbd>5</kbd></td><td>Rate N stars and advance to next</td></tr>
-        <tr><td class="key-cell"><kbd>`</kbd></td><td>Rate 0 stars and advance to next</td></tr>
+        <tr><td class="key-cell"><kbd>0</kbd> / <kbd>`</kbd></td><td>Rate 0 stars and advance to next</td></tr>
         <tr><td class="key-cell"><kbd>Shift</kbd> + <kbd>1</kbd>–<kbd>5</kbd></td><td>Rate N stars without advancing</td></tr>
-        <tr><td class="key-cell"><kbd>Shift</kbd> + <kbd>`</kbd></td><td>Rate 0 stars without advancing</td></tr>
-        <tr><td class="key-cell"><kbd>&#8592;</kbd> / <kbd>&#8594;</kbd></td><td>Navigate previous / next</td></tr>
+        <tr><td class="key-cell"><kbd>Shift</kbd> + <kbd>0</kbd> / <kbd>`</kbd></td><td>Rate 0 stars without advancing</td></tr>
+        <tr><td class="key-cell"><kbd>&#8592;</kbd> / <kbd>&#8594;</kbd></td><td>Navigate previous / next (skips photos hidden by an active gallery star filter)</td></tr>
         <tr><td class="key-cell"><kbd>&#8593;</kbd></td><td>Increase rating by 1 star and advance to next</td></tr>
         <tr><td class="key-cell"><kbd>&#8595;</kbd></td><td>Rate 0 stars (no advance)</td></tr>
         <tr><td class="key-cell"><kbd>&#8592;</kbd> + <kbd>1</kbd></td><td>Jump to previous 1-star photo</td></tr>
         <tr><td class="key-cell"><kbd>&#8594;</kbd> + <kbd>1</kbd></td><td>Jump to next 1-star photo</td></tr>
-        <tr><td class="key-cell"><kbd>&#8592;</kbd> + <kbd>`</kbd></td><td>Jump to previous 0-star photo</td></tr>
-        <tr><td class="key-cell"><kbd>&#8594;</kbd> + <kbd>`</kbd></td><td>Jump to next 0-star photo</td></tr>
+        <tr><td class="key-cell"><kbd>&#8592;</kbd> + <kbd>0</kbd> / <kbd>`</kbd></td><td>Jump to previous 0-star photo</td></tr>
+        <tr><td class="key-cell"><kbd>&#8594;</kbd> + <kbd>0</kbd> / <kbd>`</kbd></td><td>Jump to next 0-star photo</td></tr>
         <tr><td class="key-cell"><kbd>Home</kbd></td><td>Jump to first unrated photo</td></tr>
         <tr><td class="key-cell"><kbd>End</kbd></td><td>Jump to last unrated photo</td></tr>
         <tr><td class="key-cell"><kbd>&#8984;</kbd>/<kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Undo last rating</td></tr>
         <tr><td class="key-cell"><kbd>F</kbd></td><td>Toggle fullscreen</td></tr>
         <tr><td class="key-cell"><kbd>G</kbd></td><td>Toggle gallery grid view</td></tr>
         <tr><td class="key-cell"><kbd>Space</kbd></td><td>In gallery view: open the highlighted photo</td></tr>
-        <tr><td class="key-cell"><kbd>`</kbd>, <kbd>1</kbd> – <kbd>5</kbd></td><td>In gallery view: toggle showing unrated / N-star photos</td></tr>
+        <tr><td class="key-cell"><kbd>0</kbd> / <kbd>`</kbd>, <kbd>1</kbd> – <kbd>5</kbd></td><td>In gallery view: toggle showing unrated / N-star photos</td></tr>
         <tr><td class="key-cell"><kbd>A</kbd></td><td>In gallery view: show all photos (clear star filter)</td></tr>
         <tr><td class="key-cell">Pinch / <kbd>&#8984;</kbd>/<kbd>Ctrl</kbd> + scroll</td><td>Zoom main image in/out</td></tr>
         <tr><td class="key-cell">Two-finger swipe</td><td>Pan main image when zoomed in</td></tr>
@@ -189,7 +193,10 @@
   let _sessionActive = false;
   let _hasShownImage = false;
   let _folderPath = null;     // current folder path, used for localStorage key
-  let _sessionVer = 0;        // incremented each time a new folder is loaded; busts URL caches
+  // Seeded with Date.now() (not 0) so a fresh page load can't reuse the exact
+  // ?v= value — and thus the immutable-cached /api/image URL — of a past
+  // browser session that happened to load a different folder as its Nth.
+  let _sessionVer = Date.now();
 
   // Browser-side image preload cache: idx → Image object.
   // Holding a reference keeps the browser's decoded image in memory so display is instant.
@@ -440,7 +447,7 @@
 
     const path = _state ? _state.filename : '';
     document.getElementById('filename').textContent = path;
-    document.getElementById('progress').textContent = _total > 0 ? `${idx + 1} / ${_total}` : '';
+    renderProgress();
     renderRatingSummary();
 
     // Load the photo the user is actually waiting on before anything else competes
@@ -711,9 +718,10 @@
     // page, not a separate context — without this, rating/navigate/undo keys
     // would silently act on the hidden single-photo view underneath).
     if (_galleryOpen) {
+      if (e.key === '?') { openHelpModal(); e.preventDefault(); return; }
       if (e.key === 'Escape' || e.key === 'g' || e.key === 'G') { closeGallery(); e.preventDefault(); }
       if (e.key === ' ') { navigate(_currentIdx, true); closeGallery(); e.preventDefault(); }
-      const galleryDigits = { Backquote: 0, Digit1: 1, Digit2: 2, Digit3: 3, Digit4: 4, Digit5: 5 };
+      const galleryDigits = { Backquote: 0, Digit0: 0, Digit1: 1, Digit2: 2, Digit3: 3, Digit4: 4, Digit5: 5 };
       if (e.code in galleryDigits && !e.metaKey && !e.ctrlKey) { toggleGalleryFilter(galleryDigits[e.code]); e.preventDefault(); }
       if ((e.key === 'a' || e.key === 'A') && !e.metaKey && !e.ctrlKey) { clearGalleryFilter(); e.preventDefault(); }
       return;
@@ -778,8 +786,8 @@
       return;
     }
 
-    // Rating keys 1–5 (physical key, independent of Shift)
-    const digitMap = { Digit1: 1, Digit2: 2, Digit3: 3, Digit4: 4, Digit5: 5 };
+    // Rating keys 0–5 (physical key, independent of Shift)
+    const digitMap = { Digit0: 0, Digit1: 1, Digit2: 2, Digit3: 3, Digit4: 4, Digit5: 5 };
     if (e.code in digitMap) {
       const rating = digitMap[e.code];
       e.preventDefault();
@@ -798,8 +806,8 @@
       else                  rateAndAdvance(_currentIdx, 0);
     }
 
-    if (e.key === 'ArrowLeft'  && !_held.right) navigate(_currentIdx - 1);
-    if (e.key === 'ArrowRight' && !_held.left)  navigate(_currentIdx + 1);
+    if (e.key === 'ArrowLeft'  && !_held.right) { const t = neighborIdx(_currentIdx, -1); if (t >= 0) navigate(t); }
+    if (e.key === 'ArrowRight' && !_held.left)  { const t = neighborIdx(_currentIdx, 1);  if (t >= 0) navigate(t); }
   });
 
   document.addEventListener('keyup', (e) => {
@@ -813,15 +821,21 @@
     const el = document.getElementById('progress');
     if (!_total || el.querySelector('input')) return;
 
+    // While a filter is active, the editable number is the position within
+    // the filtered set, not the raw photo index — commit() maps it back.
+    const filtered = _galleryFilter.size > 0;
+    const count = filtered ? _galleryIndices.length : _total;
+    const curPos = filtered ? galleryPosForIdx(_currentIdx) : _currentIdx;
+
     el.textContent = '';
     const input = document.createElement('input');
     input.type = 'number';
     input.id = 'progress-input';
     input.min = 1;
-    input.max = _total;
-    input.value = _currentIdx + 1;
+    input.max = count;
+    input.value = curPos + 1;
     el.appendChild(input);
-    el.appendChild(document.createTextNode(` / ${_total}`));
+    el.appendChild(document.createTextNode(` / ${count}${filtered ? ' (filtered)' : ''}`));
     input.focus();
     input.select();
 
@@ -833,7 +847,9 @@
       handled = true;
       const val = parseInt(input.value, 10);
       closeProgressEditor();
-      if (!isNaN(val)) navigate(Math.min(Math.max(val - 1, 0), _total - 1));
+      if (isNaN(val)) return;
+      const pos = Math.min(Math.max(val - 1, 0), count - 1);
+      navigate(filtered ? _galleryIndices[pos] : pos);
     };
     const cancel = () => {
       if (handled) return;
@@ -852,7 +868,8 @@
   }
 
   function closeProgressEditor() {
-    document.getElementById('progress').textContent = _total > 0 ? `${_currentIdx + 1} / ${_total}` : '';
+    document.getElementById('progress').textContent = '';
+    renderProgress();
   }
 
   async function navigate(idx, force) {
@@ -877,9 +894,15 @@
       if (_ratingHistory.length > UNDO_MAX) _ratingHistory.shift();
     }
     _ratings[idx] = rating;
+    // A rating can move this photo across the active filter's boundary (most
+    // commonly: filtering to "unrated" and rating the one you're looking at) —
+    // refresh the filtered index list before computing where "next" is.
+    if (_galleryFilter.size) rebuildGalleryIndices();
     renderRatingSummary();
     updateThumbStars(idx);
-    const nextIdx = Math.min(idx + 1, _total - 1);
+    const next = neighborIdx(idx, 1);
+    const nextIdx = next >= 0 ? next : Math.min(idx, _total - 1);
+    if (_galleryFilter.size) reflowFilmstrip(nextIdx);
     setCurrentIdx(nextIdx, true);
 
     const res = await fetch('/api/rate', {
@@ -897,6 +920,11 @@
       if (_ratingHistory.length > UNDO_MAX) _ratingHistory.shift();
     }
     _ratings[idx] = rating;
+    if (_galleryFilter.size) {
+      rebuildGalleryIndices();
+      reflowFilmstrip(_currentIdx);
+      renderProgress();
+    }
     renderRatingSummary();
     updateThumbStars(idx);
     if (idx === _currentIdx) preloadAround(idx);
@@ -962,7 +990,7 @@
   }
 
   function layoutFilmstripSpacer() {
-    document.getElementById('filmstrip-spacer').style.width = `${_total * filmCell()}px`;
+    document.getElementById('filmstrip-spacer').style.width = `${activeCount() * filmCell()}px`;
   }
 
   // Pool big enough to cover the viewport plus a buffer on each side — grown if
@@ -999,16 +1027,17 @@
       });
 
       spacer.appendChild(el);
-      _filmPool.push({ el, img, stars, idx: null, loadedIdx: null });
+      _filmPool.push({ el, img, stars, pos: null, idx: null, loadedIdx: null });
     }
   }
 
   function filmVisibleRange() {
     const strip = document.getElementById('filmstrip');
     const cell = filmCell();
-    const firstIdx = Math.max(0, Math.floor(strip.scrollLeft / cell) - FILM_BUFFER);
-    const lastIdx = Math.min(_total - 1, Math.ceil((strip.scrollLeft + strip.clientWidth) / cell) + FILM_BUFFER);
-    return { firstIdx, lastIdx };
+    const count = activeCount();
+    const firstPos = Math.max(0, Math.floor(strip.scrollLeft / cell) - FILM_BUFFER);
+    const lastPos = Math.min(count - 1, Math.ceil((strip.scrollLeft + strip.clientWidth) / cell) + FILM_BUFFER);
+    return { firstPos, lastPos };
   }
 
   // Positions/labels every tile in the current window immediately (cheap, no
@@ -1016,46 +1045,51 @@
   // indicator, so those update even when centring doesn't need to move the
   // strip at all.
   //
-  // Slots keep stable identity across renders: a slot already showing an idx
+  // Slots keep stable identity across renders: a slot already showing a position
   // that's still in range is left completely alone (not blanked, not
-  // re-fetched) — only slots whose idx has scrolled out of range are recycled
-  // for newly-entering photos. Naively reassigning "slot i = firstIdx + i"
+  // re-fetched) — only slots whose position has scrolled out of range are
+  // recycled for newly-entering photos. Naively reassigning "slot i = firstPos + i"
   // every render would shift every slot's idx by one on a single-step
   // navigation even though ~all the same photos are still visible, forcing a
   // pointless blank+reload of the entire strip instead of just the one tile
-  // actually entering the window.
+  // actually entering the window. (A rating that moves the current photo
+  // across the active filter's boundary genuinely does shift every later
+  // position by one — that's handled separately by reflowFilmstrip(), a full
+  // reset, not this incremental path.)
   function renderFilmWindow() {
     if (!_total) return;
-    const { firstIdx, lastIdx } = filmVisibleRange();
+    const { firstPos, lastPos } = filmVisibleRange();
     const cell = filmCell();
     const ready = new Set(_prefetchReady);
 
     const covered = new Set();
     const freeSlots = [];
     for (const entry of _filmPool) {
-      if (entry.idx !== null && entry.idx >= firstIdx && entry.idx <= lastIdx) {
-        covered.add(entry.idx);
+      if (entry.pos !== null && entry.pos >= firstPos && entry.pos <= lastPos) {
+        covered.add(entry.pos);
       } else {
         freeSlots.push(entry);
       }
     }
 
-    let freePos = 0;
-    for (let idx = firstIdx; idx <= lastIdx; idx++) {
-      if (covered.has(idx) || freePos >= freeSlots.length) continue;
-      const entry = freeSlots[freePos++];
+    let freeSlot = 0;
+    for (let pos = firstPos; pos <= lastPos; pos++) {
+      if (covered.has(pos) || freeSlot >= freeSlots.length) continue;
+      const entry = freeSlots[freeSlot++];
+      const idx = activeIdxAtPos(pos);
+      entry.pos = pos;
       entry.idx = idx;
       entry.el.dataset.idx = idx;
       entry.img.removeAttribute('src');   // blank now; loadFilmImages() fills it in
     }
 
     for (const entry of _filmPool) {
-      if (entry.idx === null || entry.idx < firstIdx || entry.idx > lastIdx) {
+      if (entry.pos === null || entry.pos < firstPos || entry.pos > lastPos) {
         entry.el.style.display = 'none';
         continue;
       }
       entry.el.style.display = '';
-      entry.el.style.left = `${entry.idx * cell}px`;
+      entry.el.style.left = `${entry.pos * cell}px`;
       entry.el.classList.toggle('current', entry.idx === _currentIdx);
       entry.el.classList.toggle('prefetched', ready.has(entry.idx));
       const r = _ratings[entry.idx] || 0;
@@ -1107,17 +1141,40 @@
     ensureFilmPool();
     // Reset pool bookkeeping so the new folder's photos get freshly assigned
     // (and blanked) rather than momentarily showing the previous folder's images.
-    _filmPool.forEach(entry => {
+    resetFilmPool();
+    document.getElementById('filmstrip').scrollLeft = 0;
+  }
+
+  // Blank and unassign every pool slot — needed whenever grid positions stop
+  // meaning what the slots think they mean (new folder, or the active filter
+  // changing what idx a given position maps to).
+  function resetFilmPool() {
+    for (const entry of _filmPool) {
+      entry.img.removeAttribute('src');
+      entry.el.style.display = 'none';
+      entry.pos = null;
       entry.idx = null;
       entry.loadedIdx = null;
-      entry.el.style.display = 'none';
-    });
-    document.getElementById('filmstrip').scrollLeft = 0;
+    }
+  }
+
+  // Full reflow after the active filter changes what idx every position maps
+  // to (switching filters in the gallery, or a rating that moves the current
+  // photo across the filter boundary) — a full reset, like the gallery grid's
+  // identical applyGalleryFilter() path, since incremental slot reuse can't
+  // tell that a still-in-range position now means a different photo.
+  function reflowFilmstrip(anchorIdx) {
+    layoutFilmstripSpacer();
+    resetFilmPool();
+    centreFilmstripOn(anchorIdx);
+    renderFilmWindow();
+    loadFilmImages();
   }
 
   function centreFilmstripOn(idx) {
     const strip = document.getElementById('filmstrip');
-    const target = Math.max(0, idx * filmCell() + FILM_TILE_SIZE / 2 - strip.clientWidth / 2);
+    const pos = _galleryFilter.size ? galleryPosForIdx(idx) : idx;
+    const target = Math.max(0, pos * filmCell() + FILM_TILE_SIZE / 2 - strip.clientWidth / 2);
     // Explicit behavior on every call rather than relying on a CSS
     // `scroll-behavior` default — that applies to *any* scroll change on the
     // element, including a plain `scrollLeft` assignment, so an "instant" jump
@@ -1398,8 +1455,10 @@
   // everything. Kept across open/close so reopening returns to the same view.
   const _galleryFilter = new Set();
   // Photo idx for each grid position, in library order — every photo when the
-  // filter is empty, otherwise just the matching ones. Rebuilt on open and on
-  // every filter change (ratings can't change while the gallery is open).
+  // filter is empty, otherwise just the matching ones. Rebuilt on open, on
+  // every filter change, and (since the same filter now also governs the
+  // filmstrip and ←/→ navigation in single-photo view) on every rating change
+  // too, so it stays current even while the gallery itself is closed.
   let _galleryIndices = [];
   // [{el, img, stars, info, pos: number|null, idx: number|null, loadedIdx: number|null}],
   // grown on demand, never shrunk. `pos` is the grid position this slot is laid
@@ -1656,6 +1715,43 @@
       : `Gallery — ${_total} photos`;
   }
 
+  // Number of photos in the active view, and the real photo idx a visible
+  // position maps to — used by the gallery grid and, when a filter is active,
+  // by the filmstrip, the progress counter, and single-photo ←/→ navigation.
+  function activeCount() { return _galleryFilter.size ? _galleryIndices.length : _total; }
+  function activeIdxAtPos(pos) { return _galleryFilter.size ? _galleryIndices[pos] : pos; }
+
+  // Next/previous matching photo when a filter is active; a plain ±1 step
+  // otherwise. Returns -1 at the boundary (nothing further to move to).
+  function neighborIdx(idx, direction) {
+    if (!_galleryFilter.size) {
+      const n = idx + direction;
+      return (n >= 0 && n < _total) ? n : -1;
+    }
+    if (!_galleryIndices.length) return -1;
+    const pos = galleryPosForIdx(idx);
+    const exact = _galleryIndices[pos] === idx;
+    const targetPos = direction > 0 ? (exact ? pos + 1 : pos) : pos - 1;
+    if (targetPos < 0 || targetPos >= _galleryIndices.length) return -1;
+    return _galleryIndices[targetPos];
+  }
+
+  // Header progress counter: position within the active filter when one is
+  // set and the current photo matches it, else the plain position/total.
+  function renderProgress() {
+    const el = document.getElementById('progress');
+    if (el.querySelector('input')) return; // editing — leave the <input> alone
+    if (!_total) { el.textContent = ''; return; }
+    if (_galleryFilter.size) {
+      const pos = galleryPosForIdx(_currentIdx);
+      if (_galleryIndices[pos] === _currentIdx) {
+        el.textContent = `${pos + 1} / ${_galleryIndices.length} (filtered)`;
+        return;
+      }
+    }
+    el.textContent = `${_currentIdx + 1} / ${_total}`;
+  }
+
   // Blank and unassign every pool slot, cancelling in-flight thumbnail fetches —
   // needed whenever grid positions stop meaning what the slots think they mean.
   function resetGalleryPool() {
@@ -1704,6 +1800,10 @@
     if (document.querySelector('#export-xmp-modal-backdrop:not(.hidden)')) return;
 
     _galleryOpen = true;
+    document.getElementById('header').classList.add('gallery-mode');
+    document.getElementById('btn-gallery').textContent = 'Close Gallery';
+    document.getElementById('main-panel').classList.add('hidden');
+    document.getElementById('filmstrip-wrap').classList.add('hidden');
     document.getElementById('gallery-overlay').classList.remove('hidden');
     rebuildGalleryIndices();
     layoutGallerySpacer();
@@ -1715,12 +1815,25 @@
 
   function closeGallery() {
     _galleryOpen = false;
+    document.getElementById('header').classList.remove('gallery-mode');
+    document.getElementById('btn-gallery').textContent = 'Gallery';
+    document.getElementById('main-panel').classList.remove('hidden');
+    document.getElementById('filmstrip-wrap').classList.remove('hidden');
     document.getElementById('gallery-overlay').classList.add('hidden');
     // Hiding the overlay doesn't stop still-loading tiles from fetching — cancel
     // them so they don't keep occupying connections the single-photo view (or a
     // freshly reopened gallery) needs, and reset the pool so reopening loads
     // fresh rather than leaving blanked-out tiles from a cancelled fetch.
     resetGalleryPool();
+    // The filter may have changed while the grid had exclusive control of it —
+    // reflow the filmstrip (hidden behind the grid, so it couldn't stay current
+    // on its own) and refresh the progress counter for the now-active filter.
+    reflowFilmstrip(_currentIdx);
+    renderProgress();
+  }
+
+  function toggleGallery() {
+    if (_galleryOpen) closeGallery(); else openGallery();
   }
 
   document.getElementById('gallery-viewport').addEventListener('scroll', scheduleGalleryRender, { passive: true });

@@ -291,11 +291,14 @@ body {
 }
 
 /* key hints in header bar */
-#key-hints {
-  display: flex;
+#key-hints,
+#key-hints-gallery {
   gap: 12px;
   align-items: center;
 }
+
+#key-hints { display: flex; }
+#key-hints-gallery { display: none; } /* shown in gallery mode, see #header.gallery-mode rule below */
 
 .key-hint {
   display: flex;
@@ -382,30 +385,36 @@ body {
 /* ── Gallery grid view ── */
 
 #gallery-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 150;
+  flex: 1 1 auto;
+  min-height: 0;
   background: var(--black);
   display: flex;
   flex-direction: column;
 }
 
 #gallery-overlay.hidden { display: none; }
-
-#gallery-toolbar {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 16px;
-  background: #1a1a1a;
-  border-bottom: 1px solid #333;
-}
+#main-panel.hidden,
+#filmstrip-wrap.hidden { display: none; }
 
 #gallery-title {
   font-family: 'Oswald', sans-serif;
   color: var(--white);
 }
+
+/* gallery title/filter live in the shared #header while the gallery is open */
+#gallery-header-left { display: none; }
+
+#header.gallery-mode #header-left,
+#header.gallery-mode #key-hints { display: none; }
+
+#header.gallery-mode #gallery-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+#header.gallery-mode #key-hints-gallery { display: flex; }
 
 #gallery-filter {
   display: flex;
